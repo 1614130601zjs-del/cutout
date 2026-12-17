@@ -83,7 +83,7 @@ async function processFile(file) {
   $('detail').textContent = '首次使用需要下载模型，处理时间取决于设备性能。';
   try {
     const resultBlob = await removeBackground(file, {
-      model: 'small',
+      model: 'isnet_quint8',
       output: { format: 'image/png', quality: 1 },
       progress: (key, current, total) => {
         if (total > 0) $('detail').textContent = `${key} · ${Math.round((current / total) * 100)}%`;
