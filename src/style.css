@@ -1,0 +1,46 @@
+* { box-sizing: border-box; }
+:root { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #20201f; background: #f5f5f3; font-synthesis: none; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button { font: inherit; }
+.shell { width: min(900px, calc(100% - 40px)); margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
+.topbar { height: 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #deded9; }
+.brand { color: #20201f; text-decoration: none; font-size: 17px; font-weight: 850; letter-spacing: -.7px; }
+.brand span { color: #888; }
+.local-tag, .eyebrow { font-size: 10px; letter-spacing: 1.7px; font-weight: 700; color: #888; }
+.intro { text-align: center; padding: 70px 0 38px; }
+.eyebrow { margin: 0 0 17px; }
+h1 { margin: 0; font-size: clamp(34px, 6vw, 54px); letter-spacing: -2.6px; line-height: 1.12; }
+h1 span { color: #999995; }
+.sub { color: #777772; font-size: 14px; margin: 17px 0 0; }
+.workspace { width: 100%; max-width: 760px; margin: 0 auto; }
+.upload { min-height: 330px; border: 1px dashed #c9c9c2; background: #fbfbfa; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 11px; transition: border-color .2s, background .2s; }
+.upload.dragging { border-color: #333; background: #f0f0ed; }
+.upload-mark { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid #d8d8d2; color: #555; font-size: 26px; margin-bottom: 5px; }
+.upload strong { font-size: 16px; }
+.upload > span, .upload small { color: #92928c; font-size: 12px; }
+.upload small { margin-top: 5px; }
+.button { border: 1px solid #242423; padding: 12px 20px; min-height: 44px; cursor: pointer; font-size: 13px; font-weight: 650; transition: opacity .2s, background .2s; }
+.button:disabled { opacity: .4; cursor: not-allowed; }
+.primary { background: #242423; color: white; }
+.primary:not(:disabled):hover { background: #444; }
+.secondary { background: transparent; color: #242423; border-color: #d0d0ca; }
+.editor { padding: 18px; border: 1px solid #e0e0db; background: #fbfbfa; }
+.preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.preview-card { min-width: 0; }
+.preview-head { font-size: 12px; color: #777; padding: 0 0 9px; }
+.image-stage { height: 330px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #eeeee9; }
+.image-stage img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+.checker { background-color: #fff; background-image: linear-gradient(45deg,#e8e8e8 25%,transparent 25%),linear-gradient(-45deg,#e8e8e8 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e8e8e8 75%),linear-gradient(-45deg,transparent 75%,#e8e8e8 75%); background-size: 20px 20px; background-position: 0 0,0 10px,10px -10px,-10px 0; }
+.actions { display: flex; justify-content: flex-end; gap: 10px; padding-top: 16px; }
+.progress { display: flex; align-items: center; flex-direction: column; gap: 12px; padding: 34px 16px; background: #fbfbfa; border: 1px solid #e0e0db; }
+.progress strong { font-size: 14px; }
+.progress span { color: #888; font-size: 12px; text-align: center; }
+.spinner { width: 25px; height: 25px; border: 2px solid #ddd; border-top-color: #333; border-radius: 50%; animation: spin .8s linear infinite; }
+.progress-track { width: min(260px, 80%); height: 3px; background: #e8e8e3; overflow: hidden; }
+.progress-track i { display: block; width: 35%; height: 100%; background: #444; animation: loading 1.5s ease-in-out infinite; }
+.error { padding: 12px 14px; background: #f7e9e7; color: #8a3028; font-size: 12px; line-height: 1.5; }
+footer { margin-top: auto; padding: 28px 0 22px; display: flex; justify-content: space-between; gap: 12px; color: #999; font-size: 11px; }
+.hidden { display: none !important; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes loading { 0% { transform: translateX(-120%); } 100% { transform: translateX(320%); } }
+@media (max-width: 600px) { .shell { width: min(100% - 28px, 900px); } .topbar { height: 62px; } .intro { padding: 54px 0 30px; } h1 { letter-spacing: -1.7px; } .sub { line-height: 1.7; font-size: 12px; } .upload { min-height: 300px; } .editor { padding: 10px; } .preview-grid { grid-template-columns: 1fr; } .image-stage { height: 260px; } .actions { display: grid; grid-template-columns: 1fr 1fr; } .button { padding: 11px 8px; } footer { font-size: 10px; } }
