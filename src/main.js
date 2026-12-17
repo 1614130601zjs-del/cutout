@@ -84,6 +84,7 @@ async function processFile(file) {
   try {
     const resultBlob = await removeBackground(file, {
       model: 'isnet_quint8',
+      debug: true,
       output: { format: 'image/png', quality: 1 },
       progress: (key, current, total) => {
         if (total > 0) $('detail').textContent = `${key} · ${Math.round((current / total) * 100)}%`;
@@ -95,8 +96,9 @@ async function processFile(file) {
     $('status').textContent = '抠图完成';
     $('detail').textContent = '背景已移除，可以下载透明 PNG。';
   } catch (error) {
-    console.error(error);
-    showError('抠图失败。请检查网络后重试，首次使用需要加载模型文件。');
+    console.error('Background removal failed:', error);
+    const reason = error instanceof Error ? error.message : String(error);
+    showError(`抠图失败：${reason || '未知错误'}。请将这段错误信息发给我，以便定位模型加载或浏览器运行问题。`);
     $('status').textContent = '处理失败';
   } finally {
     busy = false;
