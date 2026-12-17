@@ -1,10 +1,9 @@
-import removeBackground from '@imgly/background-removal';
+import { removeBackground } from '@imgly/background-removal';
 import './style.css';
 
 const app = document.querySelector('#app');
 let sourceUrl = '';
 let resultUrl = '';
-let resultBlob = null;
 let currentName = 'cutout.png';
 let busy = false;
 
@@ -83,7 +82,7 @@ async function processFile(file) {
   $('status').textContent = '正在识别主体…';
   $('detail').textContent = '首次使用需要下载模型，处理时间取决于设备性能。';
   try {
-    resultBlob = await removeBackground(file, {
+    const resultBlob = await removeBackground(file, {
       model: 'small',
       output: { format: 'image/png', quality: 1 },
       progress: (key, current, total) => {
@@ -118,7 +117,6 @@ function cleanupUrls() {
   if (resultUrl) URL.revokeObjectURL(resultUrl);
   sourceUrl = '';
   resultUrl = '';
-  resultBlob = null;
 }
 function showError(message) { $('error').textContent = message; $('error').classList.remove('hidden'); }
 function clearError() { $('error').textContent = ''; $('error').classList.add('hidden'); }
